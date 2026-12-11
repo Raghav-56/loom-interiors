@@ -19,7 +19,7 @@ npm audit
 
 `npm test` uses Playwright's bundled Chromium. If it is missing, run `npx playwright install chromium` first.
 
-Outside CI, `playwright.config.js` reuses any server that already answers HTTP at `http://localhost:4173`. If another project serves there, the tests run against it instead of this checkout. Check with `ss -ltn 'sport = :4173'` first. `CI=1 npm test` refuses to reuse: Playwright stops with an error if that URL already answers, and otherwise starts a fresh server.
+Outside CI, `playwright.config.js` reuses a server that already answers at `http://localhost:4173`. Playwright counts a 2xx, 3xx or 400–403 response as answering, and after a 404 it also tries `/index.html`. If another project serves there, the tests run against it instead of this checkout. Check with `ss -ltn 'sport = :4173'` first. `CI=1 npm test` refuses to reuse: Playwright stops with an error if that URL answers, and otherwise starts a fresh server.
 
 For manual work, `npm run dev` starts Vite. The camera needs localhost or HTTPS, so do not open `index.html` directly.
 
