@@ -4,7 +4,7 @@ Loom Interiors is a static React and Vite demo site, cleaned up from a friend's 
 
 ## Deploys on push to main
 
-`.github/workflows/pages.yml` runs the tests on every push to `main`, then publishes `dist/` to the public GitHub Pages site <https://raghav-56.github.io/loom-interiors/>. Merging a PR is a deploy. The workflow does not run on pull requests, so check a PR locally before you merge it.
+`.github/workflows/pages.yml` ("Check and deploy") runs the tests on every push to `main` and on manual dispatch, then publishes `dist/` to the public GitHub Pages site <https://raghav-56.github.io/loom-interiors/>. Merging a PR is a deploy, and so is running that workflow by hand. The workflow does not run on pull requests, so check a PR locally before you merge it.
 
 ## Test
 
@@ -19,7 +19,7 @@ npm audit
 
 `npm test` uses Playwright's bundled Chromium. If it is missing, run `npx playwright install chromium` first.
 
-Outside CI, `playwright.config.js` reuses any server already listening on port 4173. If another process holds that port, the tests run against it instead of this checkout. Check with `ss -ltn | grep 4173` first, or run `CI=1 npm test`, which starts a fresh server and fails if the port is taken.
+Outside CI, `playwright.config.js` reuses any server that already answers HTTP at `http://localhost:4173`. If another project serves there, the tests run against it instead of this checkout. Check with `ss -ltn 'sport = :4173'` first. `CI=1 npm test` refuses to reuse: Playwright stops with an error if that URL already answers, and otherwise starts a fresh server.
 
 For manual work, `npm run dev` starts Vite. The camera needs localhost or HTTPS, so do not open `index.html` directly.
 
